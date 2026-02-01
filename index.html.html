@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Deepshika ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    color: white;
+  }
+
+  .container {
+    text-align: center;
+    z-index: 1;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+
+  .buttons {
+    display: inline-flex;
+    gap: 20px;
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  #yesBtn {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #noBtn {
+    background: white;
+    color: #ff4d6d;
+  }
+
+  /* Fireworks overlay */
+  .fireworks-screen {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 5;
+  }
+
+  .final-text {
+    position: relative;
+    z-index: 2; /* 🔑 TEXT ABOVE CANVAS */
+    font-size: 3rem;
+    color: white;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 30px;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      transform: scale(1);
+      text-shadow: 0 0 10px white;
+    }
+    to {
+      transform: scale(1.15);
+      text-shadow:
+        0 0 20px #ffffff,
+        0 0 40px #ff99cc,
+        0 0 60px #ff66b2;
+    }
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* 🔑 CANVAS BELOW TEXT */
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+  <h1>Will you be my Valentine? ❤️</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<!-- FIREWORKS PAGE -->
+<div class="fireworks-screen" id="finalPage">
+  <div class="final-text">woaa! I knew it will be a yes❤</div>
+  <canvas id="fireworks"></canvas>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const page1 = document.getElementById("page1");
+  const finalPage = document.getElementById("finalPage");
+
+  const texts = [
+    "wait, you still have time",
+    "haha, try again",
+    "really?",
+    "try harder",
+    "you said no?",
+    "dont test my patience!"
+  ];
+
+  let count = 0;
+  let floating = false;
+
+  yesBtn.addEventListener("mouseenter", dodgeYes);
+  yesBtn.addEventListener("click", acceptYes);
+
+  function dodgeYes() {
+    if (count < texts.length) {
+      if (!floating) {
+        const rect = yesBtn.getBoundingClientRect();
+        yesBtn.style.position = "absolute";
+        yesBtn.style.left = rect.left + "px";
+        yesBtn.style.top = rect.top + "px";
+        floating = true;
+      }
+
+      yesBtn.innerText = texts[count];
+      count++;
+
+      yesBtn.style.left =
+        Math.random() * (window.innerWidth - 160) + "px";
+      yesBtn.style.top =
+        Math.random() * (window.innerHeight - 100) + "px";
+    }
+  }
+
+  function acceptYes() {
+    if (count >= texts.length) {
+      startFireworks();
+    }
+  }
+
+  function startFireworks() {
+    page1.style.display = "none";
+    finalPage.style.display = "flex";
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    function firework() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height * 0.5;
+      const colors = ["#ff004f", "#00eaff", "#ffe600", "#9d00ff", "#00ff6a"];
+
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 7,
+          vy: (Math.random() - 0.5) * 7,
+          life: 100,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.life--;
+
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) particles.splice(i, 1);
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    setInterval(firework, 450);
+    animate();
+  }
+
+  window.onresize = () => {
+    const canvas = document.getElementById("fireworks");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
+</script>
+
+</body>
+</html>
